@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b6e69">
+  <meta name="description" content="ScamSense checks a suspicious SMS, WhatsApp or UPI message and tells you how risky it is. Free, private and works offline in your browser.">
+  <title>ScamSense – Check a message before you act</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="skip_link">Skip to the checker</a>
+
+  <header class="app-header">
+    <div class="brand">
+      <img class="brand-mark" src="icons/icon.svg" width="40" height="40" alt="">
+      <div>
+        <p class="brand-name">ScamSense</p>
+        <p class="brand-tag" data-i18n="tagline">Check a message before you act.</p>
+      </div>
+    </div>
+    <div class="lang-switch" role="group" aria-label="Language / Bhasha">
+      <button type="button" class="lang-btn" data-lang="en" aria-pressed="true" lang="en">English</button>
+      <button type="button" class="lang-btn" data-lang="hi" aria-pressed="false" lang="hi-Latn">Hinglish</button>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="ScamSense sections">
+    <button type="button" class="tab" id="tab-check" role="tab" aria-selected="true" aria-controls="view-check" data-view="check">
+      <span data-i18n="tab_check">Check a message</span>
+    </button>
+    <button type="button" class="tab" id="tab-how" role="tab" aria-selected="false" aria-controls="view-how" data-view="how" tabindex="-1">
+      <span data-i18n="tab_how">How it works</span>
+    </button>
+  </nav>
+
+  <main id="main" class="app-main">
+    <!-- ================= CHECK VIEW ================= -->
+    <section id="view-check" class="view" role="tabpanel" aria-labelledby="tab-check" tabindex="-1">
+
+      <form id="check-form" class="card check-card" novalidate>
+        <label class="field-label" for="message" data-i18n="input_label">Paste the SMS or WhatsApp message</label>
+        <textarea id="message" name="message" rows="4" maxlength="2000" autocomplete="off" autocapitalize="sentences" spellcheck="false"
+          placeholder="Paste or type the message here…" aria-describedby="input-help error-msg" data-i18n-placeholder="input_placeholder"></textarea>
+        <p id="input-help" class="help" data-i18n="input_help">English, Hinglish or Hindi. Your message is not sent anywhere.</p>
+        <p id="error-msg" class="error-msg" role="alert" hidden></p>
+        <div class="actions">
+          <button type="submit" id="check-btn" class="btn btn-primary" disabled>
+            <span id="check-btn-label" data-i18n="check_btn">Check message</span>
+          </button>
+          <button type="button" id="clear-btn" class="btn btn-ghost" data-i18n="clear_btn">Clear</button>
+        </div>
+      </form>
+
+      <section id="result" class="card result" aria-live="polite" aria-atomic="true" hidden></section>
+
+      <section class="block" aria-labelledby="examples-title">
+        <div class="section-head">
+          <h2 id="examples-title" data-i18n="examples_title">Try an example</h2>
+        </div>
+        <p class="section-note" data-i18n="examples_note">Tap one to check it right away.</p>
+        <ul id="example-list" class="example-list"></ul>
+      </section>
+
+      <section class="block" aria-labelledby="history-title">
+        <div class="section-head">
+          <h2 id="history-title" data-i18n="history_title">Recent checks</h2>
+          <button type="button" id="clear-history" class="link-btn" data-i18n="history_clear">Clear history</button>
+        </div>
+        <p id="history-empty" class="section-note" data-i18n="history_empty">No checks yet on this phone.</p>
+        <ul id="history-list" class="history-list"></ul>
+        <p class="privacy-note" data-i18n="history_note">History is saved in this browser only. It is never uploaded.</p>
+      </section>
+    </section>
+
+    <!-- ================= HOW IT WORKS VIEW ================= -->
+    <section id="view-how" class="view" role="tabpanel" aria-labelledby="tab-how" tabindex="-1" hidden>
+      <article class="card how-card">
+        <h1 class="how-title" data-i18n="how_title">How ScamSense works</h1>
+        <p class="how-intro" data-i18n="how_intro">ScamSense checks one message in two ways: an AI text model and a set of clear scam rules. Both run inside your browser.</p>
+
+        <ol class="steps">
+          <li>
+            <h2 data-i18n="how_s1_title">1. You paste the message</h2>
+            <p data-i18n="how_s1_text">Type or paste an SMS, WhatsApp or UPI message. The text never leaves your phone. There is no server and no network call.</p>
+          </li>
+          <li>
+            <h2 data-i18n="how_s2_title">2. The AI model reads the words</h2>
+            <p data-i18n="how_s2_text">The model was trained in Python with scikit-learn on Indian scam and normal messages. It uses word 1–2 grams and letter 3–5 grams with TF-IDF, then Logistic Regression. The trained weights are in js/model.json.</p>
+          </li>
+          <li>
+            <h2 data-i18n="how_s3_title">3. Rules check known tricks</h2>
+            <p data-i18n="how_s3_text">Separate rules look for a UPI payment ask, an OTP / PIN / CVV ask, fake or shortened links, urgency, prizes, job offers and phone numbers.</p>
+          </li>
+          <li>
+            <h2 data-i18n="how_s4_title">4. You get one score</h2>
+            <p data-i18n="how_s4_text">Final score = 65% AI model score + rule points (up to 55), kept between 0 and 100. 0–24 is Safe, 25–59 is Suspicious, 60–100 is High Risk.</p>
+          </li>
+          <li>
+            <h2 data-i18n="how_s5_title">5. You get reasons and a next step</h2>
+            <p data-i18n="how_s5_text">Every point comes with a simple reason in English or Hinglish, plus one safe action to take now.</p>
+          </li>
+        </ol>
+
+        <div class="stat-grid" aria-label="Model facts">
+          <div class="stat">
+            <p class="stat-value" id="stat-rows">–</p>
+            <p class="stat-label" data-i18n="how_stat_rows">training messages</p>
+          </div>
+          <div class="stat">
+            <p class="stat-value" id="stat-acc">–</p>
+            <p class="stat-label" data-i18n="how_stat_acc">accuracy on unseen test messages</p>
+          </div>
+          <div class="stat">
+            <p class="stat-value" id="stat-cv">–</p>
+            <p class="stat-label" data-i18n="how_stat_cv">5-fold cross-check accuracy</p>
+          </div>
+          <div class="stat">
+            <p class="stat-value" id="stat-size">–</p>
+            <p class="stat-label" data-i18n="how_stat_size">model file size</p>
+          </div>
+          <div class="stat stat-wide">
+            <p class="stat-value" id="stat-feat">–</p>
+            <p class="stat-label" data-i18n="how_stat_feat">AI features (word patterns + letter patterns)</p>
+          </div>
+        </div>
+
+        <h2 class="how-h2" data-i18n="how_why_title">Why it runs fully in your browser</h2>
+        <ul class="plain-list">
+          <li data-i18n="how_why_1">Privacy: your message never leaves your phone. No account, no ads, no tracking.</li>
+          <li data-i18n="how_why_2">Works offline: after the first load, the app and the model are saved on your device.</li>
+          <li data-i18n="how_why_3">Free and fast: no server, no paid API, and the answer comes in milliseconds on a cheap phone.</li>
+        </ul>
+
+        <h2 class="how-h2" data-i18n="how_sync_title">Python and JavaScript give the same answer</h2>
+        <p data-i18n="how_sync_text">The training script saves the vocabulary, idf values, coefficients and intercept to js/model.json. The file js/inference.js repeats the same tokenizing, n-grams and TF-IDF maths in plain JavaScript. Our tests compare the JavaScript probability with Python on messages in English, Hinglish and Devanagari. The largest difference is about 0.000001.</p>
+
+        <h2 class="how-h2" data-i18n="how_limit_title">What it cannot do</h2>
+        <ul class="plain-list">
+          <li data-i18n="how_limit_1">The training data is small and written for this project. It is not a sample of real traffic.</li>
+          <li data-i18n="how_limit_2">English and Hinglish are covered best. Hindi (Devanagari) is covered too, but it has fewer training messages.</li>
+          <li data-i18n="how_limit_3">A scam with completely new words can score lower. Always follow the safe next step when you are not sure.</li>
+        </ul>
+
+        <p class="how-links" data-i18n="how_docs">Want the numbers? The model report is in docs/MODEL_REPORT.md and the training code is in tools/train_model.py.</p>
+      </article>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <p data-i18n="footer_note">Works offline. Nothing leaves your phone.</p>
+  </footer>
+
+  <script src="js/examples.js"></script>
+  <script src="js/rules.js"></script>
+  <script src="js/inference.js"></script>
+  <script src="js/engine.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
