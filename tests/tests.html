@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ScamSense – browser tests</title>
+  <link rel="icon" href="../icons/icon.svg" type="image/svg+xml">
+  <style>
+    :root { color-scheme: light; }
+    body {
+      margin: 0;
+      padding: 20px 16px 40px;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      background: #f1f7f6;
+      color: #10201f;
+      line-height: 1.45;
+    }
+    main { max-width: 760px; margin: 0 auto; }
+    h1 { font-size: 1.4rem; margin: 0 0 4px; color: #08302e; }
+    .sub { color: #3c5150; font-size: 0.92rem; margin: 0 0 16px; }
+    .summary {
+      display: inline-block;
+      font-weight: 800;
+      padding: 8px 14px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+      background: #e6f4f2;
+    }
+    .summary.pass { background: #dff5e6; color: #075c2c; }
+    .summary.fail { background: #fde4e1; color: #8c1a14; }
+    ol { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+    li {
+      background: #fff;
+      border: 1px solid #cfe0de;
+      border-left: 6px solid #9fb5b3;
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+    li.pass { border-left-color: #0b7a3b; }
+    li.fail { border-left-color: #b3261e; background: #fff6f5; }
+    .state { font-weight: 800; font-size: 0.8rem; letter-spacing: 0.03em; }
+    li.pass .state { color: #075c2c; }
+    li.fail .state { color: #8c1a14; }
+    .name { font-weight: 700; }
+    .detail { font-size: 0.82rem; color: #3c5150; word-break: break-word; }
+    a { color: #0b6e69; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>ScamSense browser tests</h1>
+    <p class="sub">These are the same checks as <code>node --test tests/*.test.js</code>. They use the real <code>js/model.json</code> and the real app code. <a href="../index.html">Back to the app</a></p>
+    <p id="summary" class="summary" role="status">Running tests…</p>
+    <ol id="results"></ol>
+  </main>
+
+  <script src="../js/examples.js"></script>
+  <script src="../js/rules.js"></script>
+  <script src="../js/inference.js"></script>
+  <script src="../js/engine.js"></script>
+  <script src="cases.js"></script>
+  <script>
+    (function () {
+      'use strict';
+      var summary = document.getElementById('summary');
+      var list = document.getElementById('results');
+
+      function render(results) {
+        list.textContent = '';
+        var passed = 0;
+        results.forEach(function (item) {
+          if (item.pass) passed++;
+          var li = document.createElement('li');
+          li.className = item.pass ? 'pass' : 'fail';
+          var state = document.createElement('span');
+          state.className = 'state';
+          state.textContent = item.pass ? 'PASS ' : 'FAIL ';
+          var name = document.createElement('span');
+          name.className = 'name';
+          name.textContent = item.name;
+          li.appendChild(state);
+          li.appendChild(name);
+          if (item.detail) {
+            var detail = document.createElement('div');
+            detail.className = 'detail';
+            detail.textContent = item.detail;
+            li.appendChild(detail);
+          }
+          list.appendChild(li);
+        });
+        var failed = results.length - passed;
+        summary.textContent = passed + ' passed, ' + failed + ' failed (out of ' + results.length + ')';
+        summary.className = 'summary ' + (failed === 0 ? 'pass' : 'fail');
+        document.title = (failed === 0 ? 'PASS ' : 'FAIL ') + passed + '/' + results.length + ' – ScamSense tests';
+      }
+
+      function fail(message) {
+        summary.textContent = 'Could not run tests: ' + message;
+        summary.className = 'summary fail';
+      }
+
+      if (location.protocol === 'file:') {
+        fail('open this page through a local server, for example: python -m http.server');
+        return;
+      }
+
+      Promise.all([
+        fetch('../js/model.json').then(function (r) {
+          if (!r.ok) throw new Error('model.json HTTP ' + r.status);
+          return r.json();
+        }),
+        fetch('parity_fixture.json').then(function (r) {
+          if (!r.ok) throw new Error('parity_fixture.json HTTP ' + r.status);
+          return r.json();
+        })
+      ]).then(function (data) {
+        var model = data[0];
+        var fixture = data[1];
+        var results = window.ScamSenseCases.runCases({
+          checkMessage: window.ScamSenseEngine.checkMessage,
+          badgeFor: window.ScamSenseEngine.badgeFor,
+          modelProbability: window.ScamSenseInference.modelProbability,
+          modelDecision: window.ScamSenseInference.modelDecision,
+          evaluateRules: window.ScamSenseRules.evaluateRules,
+          examples: window.ScamSenseExamples.examples,
+          model: model,
+          fixture: fixture
+        });
+        render(results);
+      }).catch(function (err) {
+        fail(err && err.message ? err.message : String(err));
+      });
+    })();
+  </script>
+</body>
+</html>
