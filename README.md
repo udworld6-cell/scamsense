@@ -7,7 +7,8 @@ ScamSense is a free, private, mobile-first web app for students, parents and gra
 Built for **ForgeHacks December 2026** (Devpost hackathon id 32319), track **AI + Cybersecurity**, by **Udipta Patgiri** (solo, high school student, Kolkata, India).
 
 **Live app:** <https://udworld6-cell.github.io/scamsense/>  
-**Source code:** <https://github.com/udworld6-cell/scamsense>
+**Source code:** <https://github.com/udworld6-cell/scamsense>  
+**Demo video:** <https://youtu.be/ZRkzh97K4J4>
 
 ![ScamSense home screen](docs/screenshots/home.webp)
 

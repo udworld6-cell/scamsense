@@ -6,7 +6,7 @@
 **Tagline:** Check a suspicious SMS, WhatsApp or UPI message before you act. Free, private, offline, in English and Hinglish.
 **Live app:** https://udworld6-cell.github.io/scamsense/
 **Source code:** https://github.com/udworld6-cell/scamsense
-**Demo video:** (add link here)
+**Demo video:** https://youtu.be/ZRkzh97K4J4
 
 ---
 
