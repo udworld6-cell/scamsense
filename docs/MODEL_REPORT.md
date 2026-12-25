@@ -60,7 +60,7 @@ Confusion matrix (rows = real label, columns = predicted label):
 | | Predicted ham | Predicted spam |
 | --- | --- | --- |
 | Real ham | 39 (true negative) | 0 (false positive) |
-| Real spam | 1 (false negative) | 38 (true positive) |
+| Real spam | 1 (false negative) | 37 (true positive) |
 
 Messages the model got wrong on the test split:
 
