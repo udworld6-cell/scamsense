@@ -1,0 +1,62 @@
+[
+ {
+  "text": "Dear customer, your SBI account will be blocked today. Update your KYC immediately by clicking http://sbi-kyc-update.xyz/login",
+  "z": 2.955684,
+  "p": 0.950531
+ },
+ {
+  "text": "Rs 1,250.00 debited from A/c XX4521 on 12-12-26 to VPA swiggy@ybl. Balance Rs 8,430.20. Not you? Call 18001234.",
+  "z": -3.368726,
+  "p": 0.033287
+ },
+ {
+  "text": "Bro did you finish the chemistry notes? I missed the last two classes.",
+  "z": -3.301948,
+  "p": 0.035504
+ },
+ {
+  "text": "Your OTP for transaction of Rs 649.00 on SBI Card XX7788 is 482913. Do not share this OTP with anyone. Valid for 10 minutes.",
+  "z": -0.79119,
+  "p": 0.311913
+ },
+ {
+  "text": "Hello, main bank se bol raha hoon. Aapke account se paise kat rahe hain. Turant OTP batayein taaki transaction rok sakein.",
+  "z": 0.649167,
+  "p": 0.656823
+ },
+ {
+  "text": "आपका बैंक खाता आज बंद कर दिया जाएगा। कृपया तुरंत केवाईसी अपडेट करने के लिए इस लिंक पर क्लिक करें।",
+  "z": 2.455969,
+  "p": 0.920997
+ },
+ {
+  "text": "आपका ओटीपी 483920 है। इसे किसी के साथ साझा न करें। बैंक कर्मचारी कभी ओटीपी नहीं मांगते।",
+  "z": -1.078755,
+  "p": 0.253742
+ },
+ {
+  "text": "Congratulations! You have won Rs 25,00,000 in the KBC lottery. Call 9876543211 and pay Rs 5,000 processing fee.",
+  "z": 2.40319,
+  "p": 0.91707
+ },
+ {
+  "text": "Your Amazon order #402-5566778 has been shipped. It will be delivered by tomorrow 9 pm. Track your package in the Amazon app.",
+  "z": -2.975656,
+  "p": 0.048538
+ },
+ {
+  "text": "Aapka order aaj shaam 5 baje tak pahunch jayega. Kripya phone uthaiye.",
+  "z": -2.302747,
+  "p": 0.090896
+ },
+ {
+  "text": "Work from home and earn Rs 3000 per day. Simple mobile typing job. Pay Rs 999 registration fee on UPI jobs@ybl.",
+  "z": 3.694162,
+  "p": 0.975735
+ },
+ {
+  "text": "Your package was delivered at your door and signed by R. Sharma. Thank you for shopping with us.",
+  "z": -2.959618,
+  "p": 0.049284
+ }
+]
