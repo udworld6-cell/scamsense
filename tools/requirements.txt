@@ -1,0 +1,2 @@
+# Only needed to retrain the model. The app itself has no Python dependency.
+scikit-learn>=1.3

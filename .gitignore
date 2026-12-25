@@ -1,0 +1,9 @@
+# Python virtual environment and caches used only for model training
+.venv/
+__pycache__/
+*.pyc
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+node_modules/
